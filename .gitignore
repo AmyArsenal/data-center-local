@@ -1,0 +1,4 @@
+node_modules/
+public/geo.json
+.vercel/
+.DS_Store

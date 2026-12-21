@@ -1,0 +1,532 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Data Center Local: US data center approvals, county by county</title>
+<meta name="description" content="Every local and state permitting action on data centers across the US: rezonings, moratoria, bans, lawsuits and air permits, mapped by county.">
+<meta property="og:title" content="Data Center Local"><meta property="og:description" content="US data center approvals, moratoria, bans and lawsuits, mapped county by county."><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+</head><body>
+<meta name="claude:search" content="Public map of US local and state permitting actions on data centers: rezonings, moratoria, bans, lawsuits and air permits, with county status shading, company filters and the month's biggest moves.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0b0b0c;--ink-2:#45484d;--ink-hover:#2a2c30;--paper:#fff;--paper-2:#f1f2f4;--n2:#a9acb2;--nl:#5d6066;--ease:cubic-bezier(.2,.7,.2,1);--font:"Radio Canada Big","Trebuchet MS",sans-serif;--g:clamp(1rem,.5rem + 2.5vw,3rem)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--paper)}
+body{color:var(--ink);font:400 17px/1.45 var(--font);overflow-x:clip}
+::selection{background:var(--ink);color:var(--paper)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:3px}
+.in{max-width:90rem;margin:0 auto;padding-left:max(var(--g),env(safe-area-inset-left,0px));padding-right:max(var(--g),env(safe-area-inset-right,0px))}
+.sw{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);flex:none;display:inline-block}
+.sq{width:12px;height:12px;border:1px solid var(--ink);flex:none;display:inline-block}
+.ib{width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--ink);background:var(--paper);transition:background .2s var(--ease)}
+.ib:hover{background:var(--paper-2)}.ib:active{transform:translateY(2px)}
+.btn{height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--paper);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:background .2s var(--ease),color .2s var(--ease)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+
+/* top bar */
+.hero{position:relative;height:100svh;min-height:640px;display:flex;flex-direction:column;border-bottom:2px solid var(--ink)}
+.tb{border-bottom:2px solid var(--ink);background:var(--paper);position:relative;z-index:5}
+.tb .in{display:grid;grid-template-columns:auto minmax(0,34rem) auto;justify-content:space-between;align-items:center;gap:12px 24px;min-height:68px;padding-block:10px}
+.word{display:flex;align-items:baseline;gap:10px;font-weight:600;font-size:24px;letter-spacing:-.02em;text-decoration:none}
+.word span{font-weight:400;font-size:16px;letter-spacing:0;color:var(--ink-2)}
+.right{display:flex;align-items:center;gap:16px}
+.right nav{display:flex;gap:18px}
+.right nav a{font-weight:500;font-size:16px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;background:linear-gradient(var(--ink),var(--ink)) 0 calc(100% - 10px)/0 2px no-repeat;transition:background-size .2s var(--ease)}
+.right nav a:hover{background-size:100% 2px}
+.live{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:2px solid var(--ink);background:var(--paper);font-weight:600;font-size:15px;white-space:nowrap}
+.live:hover{background:var(--paper-2)}.live i{width:8px;height:8px;border-radius:50%;background:var(--n2)}.live.on i{background:#1f9e6e}
+.sub-btn{height:44px;padding:0 14px;display:inline-flex;align-items:center;background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}.sub-btn:hover{background:var(--ink-hover)}
+.word,.right nav a{white-space:nowrap}@media(max-width:1500px){.word span{display:none}}@media(max-width:1180px){.right nav{display:none}}@media(max-width:520px){.live{display:none!important}}
+.live:disabled{cursor:default;border-color:transparent;padding:0}.live:disabled:hover{background:none}
+/* search */
+.search{position:relative}
+.search label{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none;display:flex}
+.search input{width:100%;height:48px;border:2px solid var(--ink);padding:0 44px 0 44px;font-size:16px;background:var(--paper);outline:none;border-radius:0;-webkit-appearance:none}
+.search input:focus{box-shadow:inset 0 0 0 1px var(--ink)}
+.search input::placeholder{color:#6b6f75}
+.search input::-webkit-search-cancel-button{display:none}
+.search .x{position:absolute;right:2px;top:2px;width:44px;height:44px;display:grid;place-items:center}
+.sugg{position:absolute;left:0;right:0;top:100%;background:var(--paper);border:2px solid var(--ink);border-top:0;z-index:20;max-height:min(420px,60vh);overflow:auto}
+.sugg button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;width:100%;text-align:left;padding:10px 14px;min-height:44px;align-items:center;border-top:1px solid #dcdee1}
+.sugg button[aria-selected=true],.sugg button:hover{background:var(--paper-2)}
+.sugg b{font-weight:600}.sugg span{font-size:14px;color:var(--ink-2)}
+.sugg .grp{padding:10px 14px 4px;font-size:14px;color:var(--ink-2)}
+
+/* head */
+.head .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 48px;align-items:end;padding-block:22px 14px}
+h1{margin:0;font-weight:600;font-size:clamp(2.1rem,1.2rem + 2.8vw,4rem);letter-spacing:-.04em;line-height:.95;text-wrap:balance}
+.mk{position:relative;color:var(--paper);padding:0 .08em;isolation:isolate}
+.mk::before{content:"";position:absolute;inset:.06em -.02em -.02em;background:var(--ink);z-index:-1;transform-origin:left;animation:swp .7s var(--ease) .35s both}
+.still .mk::before{animation:none}
+@keyframes swp{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sub{margin:10px 0 0;font-size:17px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 10px;border:2px solid var(--ink);font-size:15px;font-weight:600;color:var(--ink)}
+.chip:hover{background:var(--paper-2)}
+.clear{font-size:15px;text-decoration:underline;text-underline-offset:3px;color:var(--ink);min-height:32px}
+.kpis{display:flex;border-top:2px solid var(--ink)}
+.kpis button{display:flex;flex-direction:column;text-align:left;padding:10px 24px 2px 0;min-width:8rem}
+.kpis button+button{padding-left:20px;border-left:1px solid var(--ink)}
+.kpis b{font-size:clamp(1.6rem,1.2rem + 1.3vw,2.6rem);font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.kpis span{font-size:15px;color:var(--ink-2);margin-top:6px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color .2s var(--ease)}
+.kpis button:hover span{text-decoration-color:var(--ink);color:var(--ink)}
+
+/* map */
+.stage{position:relative;flex:1;touch-action:none;cursor:grab;overflow:hidden}
+.stage.drag{cursor:grabbing}
+svg#map{position:absolute;inset:4px 0 84px;width:100%;height:calc(100% - 88px);display:block}
+.st{stroke-width:.9;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.k2{fill:var(--paper-2);stroke:#7c8087}.k1{fill:#f8f9fa;stroke:#b4b7bc}.k0{fill:var(--paper);stroke:#dcdee1}
+.stl{fill:none;stroke:#55595f;stroke-width:1.1;vector-effect:non-scaling-stroke;pointer-events:none}
+.co{fill:transparent;stroke:#c9ccd1;stroke-width:.5;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .3s var(--ease)}
+.co:hover{stroke:var(--ink);stroke-width:1.5}
+.co.dim{opacity:.3}
+.co.sel{stroke:var(--ink);stroke-width:2.6}
+.lab{font:600 14px var(--font);fill:var(--ink-2);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#ffffffcc;stroke-width:3px}.lab.k0{fill:#b4b7bc}
+.pt{cursor:pointer;stroke:var(--ink);vector-effect:non-scaling-stroke;stroke-width:1.3}
+.pt:hover{stroke-width:2.5}.pt.sel{stroke-width:3.2}
+.ring{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
+.pop{animation:pop .4s var(--ease) both}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.tag rect{fill:var(--ink)}.tag text{fill:var(--paper);font:600 14px var(--font)}.tag line{stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.tag{cursor:pointer}
+.tip{position:absolute;z-index:3;pointer-events:none;background:var(--ink);color:var(--paper);padding:6px 10px;font-size:14px;font-weight:600;white-space:nowrap;transform:translate(-50%,calc(-100% - 14px))}
+.bl{position:absolute;z-index:2;bottom:20px;left:max(var(--g),env(safe-area-inset-left,0px));right:max(var(--g),env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;pointer-events:none}
+.bl>*{pointer-events:auto}
+.ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.seg{display:flex;border:2px solid var(--ink);background:var(--paper)}
+.seg button{height:40px;padding:0 13px;font-weight:600;font-size:15px;transition:background .2s var(--ease)}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button:hover{background:var(--paper-2)}.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.keys{display:flex;flex-wrap:wrap;gap:0 2px;background:var(--paper);border:2px solid var(--ink);padding:0 6px;min-height:44px;align-items:center}
+.keys button,.keys span{height:40px;padding:0 7px;display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:500}
+.keys button[aria-pressed=false]{color:#8a8e94;text-decoration:line-through}
+.keys button[aria-pressed=false] .sw{background:var(--paper)!important;border-color:#8a8e94}
+.zoom{display:flex;flex-direction:column}.zoom .ib+.ib{border-top:0}
+
+/* sheet */
+.sheet{position:fixed;z-index:30;top:0;right:0;bottom:0;width:min(32rem,100%);background:var(--paper);border-left:2px solid var(--ink);transform:translateX(100%);transition:transform .4s var(--ease);display:flex;flex-direction:column;visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+.sh-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 20px;border-bottom:2px solid var(--ink)}
+.sh-h .nav{display:flex;gap:8px}
+.sh-b{overflow:auto;padding:24px 24px 48px}
+.sh-b h2{font-size:clamp(1.4rem,1.1rem + .9vw,2rem);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0 0 12px;text-wrap:balance}
+.where{display:flex;align-items:center;gap:8px;color:var(--ink-2);font-size:16px;margin:0 0 20px;flex-wrap:wrap}
+.where button{text-decoration:underline;text-underline-offset:3px;color:var(--ink);min-height:32px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin-bottom:20px}
+.facts div{padding:12px 0}.facts div+div{padding-left:14px;border-left:1px solid #dcdee1}
+.facts b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.facts span{font-size:14px;color:var(--ink-2)}
+.out{font-size:18px;margin:0 0 20px;text-wrap:pretty}
+.meta{margin:0;display:grid;gap:6px;font-size:16px;color:var(--ink-2)}
+.meta b{color:var(--ink);font-weight:500}
+.src{margin-top:24px;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 20px;border:2px solid var(--ink);font-weight:600;text-decoration:none;transition:background .2s var(--ease)}
+.src:hover{background:var(--ink);color:var(--paper)}
+.list{border-top:2px solid var(--ink)}
+.list button{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--ink);min-height:44px;align-items:start}
+.list button:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
+.list .sw{margin-top:5px}.list b{display:block;font-weight:600}.list span{display:block;font-size:15px;color:var(--ink-2)}
+.list em{font-style:normal;font-size:14px;color:var(--ink-2);white-space:nowrap}
+.cohead{display:flex;align-items:center;gap:10px;margin:-4px 0 16px}
+.cohead i{width:18px;height:18px;border:1px solid var(--ink)}
+.scrim{position:fixed;inset:0;z-index:29;background:#0b0b0c99;opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+.scrim.open{opacity:1;pointer-events:auto}
+@media(min-width:761px){.scrim{display:none}}
+
+/* grid */
+.gridsec .in{padding-block:48px 64px}
+.gh{display:flex;justify-content:space-between;align-items:end;gap:12px 24px;flex-wrap:wrap;margin-bottom:16px}
+.gh h3{margin:0;font-size:clamp(1.6rem,1.2rem + 2vw,3rem);font-weight:600;letter-spacing:-.015em;line-height:.95}
+.gh h3 span{color:var(--ink-2);font-weight:400}
+.tw{overflow-x:auto;border-top:2px solid var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-weight:600;font-size:15px;padding:0;border-bottom:2px solid var(--ink);white-space:nowrap}
+th button{display:flex;align-items:center;gap:4px;padding:12px 12px 12px 0;min-height:44px;width:100%;text-align:left;font-weight:600}
+th i{font-style:normal}
+td{padding:12px 12px 12px 0;border-bottom:1px solid #dcdee1;vertical-align:top}
+tbody tr{cursor:pointer;transition:background .15s var(--ease)}
+tbody tr:hover{background:var(--paper-2)}
+td.p{max-width:34rem}
+td.p div{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+td .t{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.num{white-space:nowrap}
+.more{margin-top:20px}
+.empty{color:var(--ink-2);padding:24px 0}
+
+/* moves */
+.moves .in{padding-block:56px 16px}
+.mh{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:24px}
+.mh h3{margin:0;font-size:clamp(1.6rem,1.2rem + 2vw,3rem);font-weight:600;letter-spacing:-.015em;line-height:.95}
+.mh h3 span{color:var(--ink-2);font-weight:400}
+.follow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.follow>span{font-size:15px;color:var(--ink-2);margin-right:4px}
+.follow button{height:36px;padding:0 12px;border:2px solid var(--ink);font-weight:600;font-size:15px;transition:background .2s var(--ease),color .2s var(--ease)}
+.follow button:hover,.follow button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr));border-top:2px solid var(--ink);border-left:2px solid var(--ink)}
+.card{border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+.card h4{margin:0;font-size:22px;line-height:1.1;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
+.card .who{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink-2);flex-wrap:wrap}
+.card .who b{color:var(--ink);font-weight:600}
+.card p{margin:0;font-size:16px;text-wrap:pretty}
+.card .act{margin-top:auto;padding-top:8px;display:flex;gap:2px 16px;flex-wrap:wrap;align-items:center;font-size:15px}
+.card .act button,.card .act a{font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.card .act a{font-weight:500;color:var(--ink-2)}
+.take{margin:20px 0 0;font-size:18px;max-width:70ch;color:var(--ink-2)}.take b{color:var(--ink)}
+.cta{display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;border:2px solid var(--ink);padding:18px 22px;margin-top:20px}
+.cta p{margin:0;flex:1 1 20rem;font-size:17px}.cta b{font-weight:600}
+/* week */
+.week{background:var(--ink);color:#f4f5f6}
+.week .in{padding-block:48px 64px}
+.week h3{margin:0 0 32px;font-size:clamp(1.6rem,1.2rem + 2vw,3rem);font-weight:600;letter-spacing:-.015em;line-height:.95}
+.week h3 span{color:var(--n2);font-weight:400}
+.days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(14rem,1fr);gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.day{scroll-snap-align:start}
+.day h4{margin:0 0 8px;font-size:20px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #f4f5f6;padding-bottom:8px}
+.day h4 span{font-size:15px;font-weight:400;color:var(--n2)}
+.day button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;min-height:44px;border-bottom:1px solid var(--nl);font-size:16px}
+.day button:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
+.day .sw{border-color:#f4f5f6}
+.week :focus-visible{outline-color:var(--paper)}
+.foot .in{padding-block:32px 48px;font-size:16px;color:var(--ink-2);display:grid;gap:8px}
+.foot p{margin:0;max-width:74ch}.foot b{color:var(--ink);font-weight:600}
+
+@media(max-width:1000px){.tb .in{grid-template-columns:auto auto}.search{grid-column:1/-1;grid-row:2}.right nav{display:none}}
+@media(max-width:900px){.head .in{grid-template-columns:minmax(0,1fr)}.kpis button{min-width:0;flex:1}}
+@media(max-width:760px){
+ .hero{height:auto;min-height:0}
+ .word span{display:none}
+ .stage{flex:none;aspect-ratio:1000/720}
+ svg#map{position:static;width:100%;height:100%}
+ .bl{position:relative;inset:auto;left:auto;right:auto;bottom:auto;padding:12px max(var(--g),env(safe-area-inset-left,0px)) 20px}
+ .keys{border:0;padding:0}.keys button,.keys span{padding:0 6px 0 0}
+ .zoom{flex-direction:row}.zoom .ib+.ib{border-top:2px solid var(--ink);border-left:0}
+ .kpis button{padding-right:10px}.kpis button+button{padding-left:10px}.kpis span{font-size:14px}
+ .sheet{top:auto;left:0;width:100%;max-height:85svh;border-left:0;border-top:2px solid var(--ink);border-radius:16px 16px 0 0;transform:translateY(100%)}.sheet.open{transform:none}
+ table.stack thead{display:none}table.stack tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid #dcdee1}
+ table.stack td{border:0;padding:0}table.stack td.pl{grid-column:1;font-weight:600}table.stack td.d{grid-column:2;grid-row:1;color:var(--ink-2)}
+ table.stack td.ty{grid-column:1}table.stack td.s{grid-column:2}table.stack td.p{grid-column:1/-1;max-width:none}table.stack td.n,table.stack td.mw{display:none}
+}
+@media(prefers-reduced-motion:reduce){.pop,.mk::before{animation:none}.sheet,.scrim,.co{transition:none}}
+</style>
+
+<section class="hero" id="top">
+  <header class="tb"><div class="in">
+    <a class="word" href="#">Data Center Local<span>US approvals, county by county</span></a>
+    <div class="search" id="search">
+      <label for="q"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="State, county, market, developer" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+      <button class="x" id="qx" aria-label="Clear the search" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="sugg" id="sugg" role="listbox" hidden></div>
+    </div>
+    <div class="right">
+      <nav><a href="#" data-jump="moves">Big moves</a><a href="#" data-jump="week">This week</a></nav><a class="sub-btn" href="https://uspowermarkets.substack.com" target="_blank" rel="noopener">Subscribe</a>
+      <button class="live" id="live" disabled><i></i><span id="liveT">Updated</span></button>
+    </div>
+  </div></header>
+  <div class="head"><div class="in">
+    <div><h1 id="h1"><span class="mk">New</span> data center actions</h1><div class="sub" id="sub"></div></div>
+    <div class="kpis">
+      <button id="kN"><b id="kNew">0</b><span>new in the latest run</span></button>
+      <button id="kW"><b id="kWeek">0</b><span>hearings this week</span></button>
+      <button id="kA"><b id="kAll">0</b><span>actions</span></button>
+    </div>
+  </div></div>
+  <div class="stage" id="stage"><svg id="map" role="img" aria-label="Map of US counties with data center permitting actions"></svg><div class="tip" id="tip" hidden></div></div>
+  <div class="bl">
+    <div class="ctl">
+      <div class="seg" id="mode" role="group" aria-label="Map by"></div>
+      <div class="seg" id="win" role="group" aria-label="Time window"></div>
+      <div class="keys" id="keys" role="group" aria-label="Legend"></div>
+    </div>
+    <div class="zoom"><button class="ib" id="zin" aria-label="Zoom in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button><button class="ib" id="zout" aria-label="Zoom out"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg></button><button class="ib" id="zre" aria-label="Reset the view"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg></button></div>
+  </div>
+</section>
+
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" aria-hidden="true">
+  <div class="sh-h"><div class="nav"><button class="ib" id="back" aria-label="Back to the county" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="ib" id="prev" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><button class="ib" id="next" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div><span id="pos" style="color:var(--ink-2);font-size:15px"></span><button class="ib" id="close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sh-b" id="body"></div>
+</aside>
+
+<section class="moves" id="moves"><div class="in">
+  <div class="mh"><h3>Big moves <span>this month</span></h3>
+    <div class="follow" id="follow" role="group" aria-label="Follow a company"><span>Follow</span></div></div>
+  <div class="cards" id="cards"></div>
+  <p class="take"><b>The pattern:</b> hyperscalers keep winning at county planning boards. The fights are moving to air permits for on-site gas and to state utility regulators, which are slower and costlier to lose.</p>
+  <div class="cta"><p><b>Get the weekly read.</b> Grid &amp; Gigawatts tracks the AI build-out from the power side: interconnection, large-load rules and the local fights on this map.</p><a class="btn" href="https://uspowermarkets.substack.com" target="_blank" rel="noopener">Subscribe free</a></div>
+</div></section>
+
+<section class="gridsec" id="grid"><div class="in">
+  <div class="gh"><h3 id="gt">All actions</h3><button class="btn" id="csv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download CSV</button></div>
+  <div class="tw"><table class="stack" id="tbl"><thead><tr id="thr"></tr></thead><tbody id="tb"></tbody></table></div>
+  <div id="gmore"></div>
+</div></section>
+
+<section class="week" id="week"><div class="in"><h3 id="wk">This week</h3><div class="days" id="days"></div></div></section>
+<footer class="foot" id="about"><div class="in"><p><b>About this map.</b> Every local and state permitting action on data centers across the United States that the tracker has logged: rezonings, conditional uses, site plans, ordinances and moratoria, lawsuits, and air permits for backup and on-site generation. County shading shows the strongest status among that county’s actions, so one township’s ban colours its whole county; open the county to see which municipality acted. Dots sit at county centres and fan out when several share one; actions with no county (a statewide rule, a state permit) sit at the state centre. Coverage is deepest in PJM, where tracking began, and is widening across every market. Compiled from public records and local news; check the linked source before relying on any entry.</p><p>Made by <a href="https://uspowermarkets.substack.com" target="_blank" rel="noopener">Grid &amp; Gigawatts</a>.</p><p id="foot"></p></div></footer>
+
+<script>
+{
+const TYPES=[["Rezoning","#2f7de1","Rezoning"],["Special exception / conditional use","#f2b705","Conditional use"],["Land development / site plan","#1f9e6e","Site plan"],["Ordinance / moratorium","#8a5cf0","Ordinance"],["Air permit","#ff7a1a","Air permit"],["Litigation / appeal","#e0245e","Litigation"],["Other","#c4c8ce","Other"]];
+const COL=Object.fromEntries(TYPES.map(t=>[t[0],t[1]])),SHORT=Object.fromEntries(TYPES.map(t=>[t[0],t[2]]));
+const CS=[["ban","Ban adopted","#e8798f",["Banned"]],["pause","Moratorium","#f5a96b",["Paused"]],["fight","Denied or in court","#b79cf2",["Denied","In court"]],["rules","Rules adopted","#8fbdf0",["Adopted"]],["ok","Project approved","#8fd6b4",["Approved"]],["open","Under review","#dfe2e6",["Pending","Withdrawn"]]];
+const CSI=Object.fromEntries(CS.map((c,i)=>[c[0],i]));
+const STATUS_TO=Object.fromEntries(CS.flatMap(c=>c[3].map(s=>[s,c[0]])));
+const STN={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
+const MKT=["PJM","MISO","SPP","ERCOT","CAISO","NYISO","ISO-NE","Southeast","West"],MKN={Southeast:"the Southeast",West:"the West"};
+const CITY={"OH|perrysburg":"wood","PA|bethlehem":"northampton","OH|williamsburg township":"clermont","OH|ada":"hardin","IL|rockford":"winnebago","OH|new albany":"franklin"};
+const ARR=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>`;
+const X=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>`;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let GEO,CO={},CK={},ROWS=[],VIS=[],ALL=[],GRID=[],sel=null,win="new",off=new Set(),mode="actions",F={st:null,co:null,q:"",mk:null},view={x:0,y:0,k:1},SNAP="",sort={k:"date",d:-1},shown=50,stack=[],LIST=[];
+const pad=n=>String(n).padStart(2,"0"),now=new Date(),TODAY=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+const addDays=(s,n)=>{const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const isISO=s=>/^\d{4}-\d\d-\d\d$/.test(s||"");
+const fmt=s=>isISO(s)?new Date(s+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:s.slice(0,4)!==String(now.getFullYear())?"numeric":undefined}):(s||"");
+const val=c=>c==null?null:typeof c==="object"?("date" in c?c.date:"markdown" in c?c.markdown:"number" in c?c.number:"value" in c?val(c.value):null):c;
+const links=md=>{const o=[],re=/\[([^\]]+)\]\((https:\/\/[^)\s]+(?:\([^)\s]*\)[^)\s]*)*)\)/g;let m;md=String(md||"").replace(/\\([()\[\]])/g,"$1");while(m=re.exec(md))o.push({t:m[1],u:m[2]});return o};
+const town=r=>r.loc.split(",")[0].replace(/\s*\(.*$/,"");
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const coName=c=>/city$/i.test(c.n)||c.a==="DC"?c.n:c.n+" County";
+const scroll=id=>$(id).scrollIntoView({behavior:RM?"auto":"smooth"});
+
+/* data */
+function county(st,loc){
+ const L=loc.toLowerCase(),t=[];
+ for(const m of L.matchAll(/([a-z][a-z .'\-]*?)\s+count(?:y|ies)\b/g))t.push(m[1].replace(/^(and |the )/,"").split(" and ")[0].trim());
+ for(const m of L.matchAll(/\(([^)]+)\)/g))t.push(m[1].trim());
+ const h=L.split(",")[0].replace(/\s*\(.*$/,"").trim();if(CITY[st+"|"+h])t.unshift(CITY[st+"|"+h]);t.push(h+" city",h);
+ for(const x of t){const c=CK[st+"|"+x];if(c)return c}return null;
+}
+function norm(a){
+ const seen={};
+ return a.map((r,i)=>{const c=r.map(val);const st=String(c[1]||"").trim().toUpperCase();
+  const o={i,date:typeof c[0]==="string"?c[0]:"",st,loc:String(c[2]||""),type:COL[c[3]]?c[3]:"Other",proj:String(c[4]||""),out:String(c[5]||""),next:c[6]==null?"":String(c[6]),mw:typeof c[7]==="number"?c[7]:null,dev:String(c[8]||""),body:String(c[9]||""),util:String(c[10]||""),tier:String(c[11]||""),src:links(c[12]),added:typeof c[13]==="string"?c[13]:"",status:String(c[14]||"Pending"),mk:String(c[15]||"")};
+  const cc=county(st,o.loc);o.co=cc?cc.id:null;let p=cc?cc.c.slice():(GEO.states.find(s=>s.a===st)?.c.slice()||null);
+  if(p){const k=p.join(),n=seen[k]=(seen[k]||0)+1;if(n>1){const g=n*2.4,d=4+2.2*Math.sqrt(n);p[0]+=Math.cos(g)*d;p[1]+=Math.sin(g)*d}}o.xy=p;
+  o.text=(o.loc+" "+o.proj+" "+o.dev+" "+o.body+" "+o.out+" "+o.util+" "+(STN[st]||"")+" "+(cc?coName(cc):"")+" "+String(c[15]||"")).toLowerCase();return o}).filter(r=>r.st||r.loc);
+}
+const latest=()=>ROWS.reduce((m,r)=>r.added>m?r.added:m,"");
+const inWin=r=>win==="new"?r.added===latest():win==="all"?true:(r.date||r.added)>=addDays(TODAY,-(+win));
+const ALIAS={amazon:/\b(amazon|aws)\b/,aws:/\b(amazon|aws)\b/,google:/\b(google|helio)\b/,spacex:/\b(spacex|xai|colossus)\b/,meta:/\bmeta\b|project mink|will-power/,microsoft:/\bmicrosoft\b/,openai:/\b(openai|stargate)\b/,coreweave:/\bcoreweave\b/};
+const qMatch=r=>{if(F.mk&&r.mk!==F.mk)return false;if(F.st&&r.st!==F.st)return false;if(F.co&&r.co!==F.co)return false;if(F.q){for(const w of F.q.toLowerCase().split(/\s+/).filter(Boolean)){const al=ALIAS[w];if(al?!al.test(r.text):!r.text.includes(w))return false}}return true};
+const week=()=>{const e=addDays(TODAY,7);return ROWS.filter(r=>qMatch(r)&&isISO(r.next)&&r.next>=TODAY&&r.next<=e).sort((a,b)=>a.next.localeCompare(b.next))};
+const rad=r=>r.mw?Math.max(7,Math.min(26,3+Math.sqrt(r.mw)*.55)):6;
+let CST={};
+function coStatuses(){CST={};for(const r of ROWS){if(!r.co)continue;const s=STATUS_TO[r.status]||"open",b=CST[r.co];if(b==null||CSI[s]<CSI[b])CST[r.co]=s}}
+
+/* map */
+function base(){
+ $("map").setAttribute("viewBox",`0 0 ${GEO.w} ${GEO.h}`);
+ $("map").innerHTML=`<g id="world"><g transform="scale(${1/GEO.s})"><g>${GEO.states.map(x=>`<path class="st k${x.k}" d="${x.d}"/>`).join("")}</g><g id="cos">${GEO.counties.map(c=>`<path class="co" data-co="${c.id}" d="${c.d}"/>`).join("")}</g><g>${GEO.states.filter(x=>x.k).map(x=>`<path class="stl" d="${x.d}"/>`).join("")}</g></g><g id="labs">${GEO.states.filter(x=>x.a!=="DC").map(x=>`<text class="lab k${x.k}" data-w="${x.b[2]-x.b[0]}" x="${x.c[0]}" y="${x.c[1]}">${x.a}</text>`).join("")}</g><g id="pts"></g><g id="tags"></g></g>`;
+}
+function applyView(){const{x,y,k}=view;$("world").setAttribute("transform",`translate(${x} ${y}) scale(${k})`);
+ for(const t of document.querySelectorAll("#labs text")){t.style.fontSize=(13/k)+"px";t.style.strokeWidth=(3/k)+"px";t.style.display=(+t.dataset.w*k)>(k>1?34:52)?"":"none"}
+ for(const c of document.querySelectorAll("#pts [data-r]"))c.setAttribute("r",(+c.dataset.r/Math.sqrt(k)).toFixed(2));
+ tags(false)}
+function clamp(){const{k}=view;view.x=Math.min(0,Math.max(GEO.w-GEO.w*k,view.x));view.y=Math.min(0,Math.max(GEO.h-GEO.h*k,view.y))}
+function zoomAt(f,cx=GEO.w/2,cy=GEO.h/2){const k=Math.max(1,Math.min(12,view.k*f)),r=k/view.k;view.x=cx-(cx-view.x)*r;view.y=cy-(cy-view.y)*r;view.k=k;clamp();applyView()}
+function fit(b,pad=.8){if(!b){view={x:0,y:0,k:1};applyView();return}const[x0,y0,x1,y1]=b;const k=Math.max(1,Math.min(10,pad*Math.min(GEO.w/Math.max(8,x1-x0),GEO.h/Math.max(8,y1-y0))));view={k,x:GEO.w/2-(x0+x1)/2*k,y:GEO.h/2-(y0+y1)/2*k};clamp();applyView()}
+const toSvg=e=>{const p=$("map").createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform($("map").getScreenCTM().inverse())};
+function paintCounties(){
+ const fil=mode==="counties",hit=F.q?new Set(ROWS.filter(qMatch).map(r=>r.co)):null;
+ for(const p of document.querySelectorAll(".co")){const id=p.dataset.co,c=CO[id],s=CST[id];
+  p.style.fill=fil&&s?CS[CSI[s]][2]:"transparent";
+  p.classList.toggle("sel",F.co===id);p.classList.toggle("dim",fil&&(F.co?F.co!==id:(!!F.st&&c.a!==F.st)||(hit&&!hit.has(id))))}
+}
+function render(anim){
+ const la=latest();ALL=ROWS.filter(r=>qMatch(r)&&inWin(r)&&!off.has(r.type));VIS=ALL.filter(r=>r.xy);
+ const ord=VIS.slice().sort((a,b)=>(a.added===la)-(b.added===la)||rad(b)-rad(a));let k=0;const small=mode==="counties";
+ $("pts").innerHTML=ord.map(r=>{const nw=r.added===la,d=anim&&nw?(k++)*80:0,R=small?(nw?5:3.5):rad(r);
+  return `<g transform="translate(${r.xy[0].toFixed(1)},${r.xy[1].toFixed(1)})"><g class="${anim&&nw&&!RM?"pop":""}" style="animation-delay:${d}ms">${nw?`<circle class="ring" data-r="${R+4}" r="${R+4}"/>`:""}<circle class="pt${sel===r.i?" sel":""}" data-i="${r.i}" data-r="${R}" r="${R}" fill="${small?"var(--ink)":COL[r.type]}" tabindex="0" role="button" aria-label="${esc(town(r)+", "+r.st+": "+SHORT[r.type])}"/></g></g>`}).join("");
+ ALL.sort((a,b)=>(b.added===la)-(a.added===la)||(b.mw||0)-(a.mw||0)||b.date.localeCompare(a.date));
+ paintCounties();tags(anim,k*80);applyView();head();grid();weekBand();controls();
+}
+function tags(anim,base=0){
+ const la=latest(),k=view.k,s=1/k;
+ let pick=F.co?[]:(F.q||F.st)?VIS.slice():VIS.filter(r=>r.added===la);
+ pick=pick.sort((a,b)=>(b.mw||0)-(a.mw||0)||(b.type==="Litigation / appeal")-(a.type==="Litigation / appeal")||(b.type==="Air permit")-(a.type==="Air permit")).filter((r,j,A)=>A.findIndex(x=>town(x)===town(r))===j).slice(0,k>2.5?10:5);
+ const box=[];
+ $("tags").innerHTML=pick.map((r,j)=>{const t=town(r).slice(0,26),w=(t.length*7.4+18)*s,h=26*s;let x=r.xy[0]+14*s,y=r.xy[1]-38*s;if(x+w>GEO.w-6)x=r.xy[0]-14*s-w;if(y<4)y=r.xy[1]+14*s;
+  for(const b of box)if(x<b.x+b.w&&x+w>b.x&&y<b.y+b.h+4*s&&y+h+4*s>b.y)y=b.y+b.h+6*s;box.push({x,y,w,h});
+  return `<g class="tag ${anim&&!RM?"pop":""}" data-i="${r.i}" style="animation-delay:${base+200+j*110}ms;transform-origin:${r.xy[0]}px ${r.xy[1]}px"><line x1="${r.xy[0]}" y1="${r.xy[1]}" x2="${(x+(x>r.xy[0]?0:w)).toFixed(2)}" y2="${(y+h/2).toFixed(2)}"/><rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}"/><text x="${(x+9*s).toFixed(2)}" y="${(y+18*s).toFixed(2)}" style="font-size:${14*s}px">${esc(t)}</text></g>`}).join("");
+}
+function scopeName(){if(F.co)return coName(CO[F.co])+", "+CO[F.co].a;if(F.st)return STN[F.st]||F.st;if(F.mk)return MKN[F.mk]||F.mk;return "the US"}
+function head(){
+ const la=latest(),base=ROWS.filter(qMatch),n=base.filter(r=>r.added===la).length,w=week().length,filt=F.st||F.co||F.q||F.mk;
+ if(win==="new"&&!filt)$("h1").innerHTML=`<span class="mk">${n} new</span> data center actions across the US`;
+ else $("h1").innerHTML=`<span class="mk">${ALL.length}</span> data center action${ALL.length===1?"":"s"} ${F.co?"in":"across"} ${esc(scopeName())}${F.q?` matching “${esc(F.q)}”`:""}`;
+ const chips=[];if(F.mk)chips.push(`<button class="chip" data-un="mk" aria-label="Remove ${esc(F.mk)}">${esc(F.mk)} ${X}</button>`);if(F.st&&!F.co)chips.push(`<button class="chip" data-un="st" aria-label="Remove ${esc(STN[F.st])}">${esc(STN[F.st]||F.st)} ${X}</button>`);if(F.co)chips.push(`<button class="chip" data-un="co" aria-label="Remove ${esc(coName(CO[F.co]))}">${esc(coName(CO[F.co]))}, ${esc(CO[F.co].a)} ${X}</button>`);if(F.q)chips.push(`<button class="chip" data-un="q" aria-label="Remove the search">“${esc(F.q)}” ${X}</button>`);
+ const wl={"new":`Added ${fmt(la)}`,"7":"Last 7 days","30":"Last 30 days","all":"All time"}[win];
+ $("sub").innerHTML=`<span>${esc(wl)}.</span>${chips.join("")}${chips.length?`<button class="clear" data-un="all">Clear</button>`:`<span>Zoning, moratoria, lawsuits and air permits.</span>`}`;
+ if(!head.done){head.done=1;setTimeout(()=>$("h1").classList.add("still"),1300)}
+ $("kNew").textContent=n;$("kWeek").textContent=w;$("kAll").textContent=base.length;
+}
+const COLS=[["date","Date"],["loc","Place"],["type","Type"],["status","Status"],["proj","Project"],["next","Next"],["mw","MW"]];
+function grid(){
+ $("thr").innerHTML=COLS.map(([k,l])=>`<th${sort.k===k?` aria-sort="${sort.d>0?"ascending":"descending"}"`:""}><button data-sort="${k}">${l}${sort.k===k?`<i aria-hidden="true">${sort.d>0?"↑":"↓"}</i>`:""}</button></th>`).join("");
+ const rows=ALL.slice().sort((a,b)=>{const k=sort.k;let x=a[k],y=b[k];if(k==="mw")return((x??-1)-(y??-1))*sort.d;if(k==="next"){x=isISO(x)?x:"9";y=isISO(y)?y:"9"}if(k==="loc"){x=a.st+a.loc;y=b.st+b.loc}return String(x).localeCompare(String(y))*sort.d});
+ $("gt").innerHTML=`${rows.length} action${rows.length===1?"":"s"} <span>${(F.co?"in ":"across ")+esc(scopeName())+(F.q?` matching “${esc(F.q)}”`:"")}</span>`;
+ const stc=s=>CS[CSI[STATUS_TO[s]||"open"]][2];
+ $("tb").innerHTML=rows.slice(0,shown).map(r=>`<tr data-i="${r.i}" data-from="grid" tabindex="0"><td class="d num">${esc(fmt(r.date))}</td><td class="pl">${esc(town(r))}, ${esc(r.st)}</td><td class="ty"><span class="t"><i class="sw" style="background:${COL[r.type]}"></i>${esc(SHORT[r.type])}</span></td><td class="s"><span class="t"><i class="sq" style="background:${stc(r.status)}"></i>${esc(r.status)}</span></td><td class="p"><div>${esc(r.proj)}</div></td><td class="n num">${esc(isISO(r.next)?fmt(r.next):"")}</td><td class="mw num">${r.mw?esc(r.mw.toLocaleString("en-GB")):""}</td></tr>`).join("")||`<tr><td colspan="7" class="empty">Nothing matches. Try “All” time or clear the search.</td></tr>`;
+ $("gmore").innerHTML=rows.length>shown?`<button class="btn more" id="more">Show ${Math.min(50,rows.length-shown)} more of ${rows.length-shown}</button>`:"";
+ GRID=rows;
+}
+function weekBand(){
+ const l=week();$("wk").innerHTML=`This week <span>${l.length} hearing${l.length===1?"":"s"} and deadline${l.length===1?"":"s"}${F.st||F.co||F.q?" in "+esc(scopeName()):""}</span>`;
+ const by={};for(const r of l)(by[r.next]??=[]).push(r);
+ $("days").innerHTML=Object.entries(by).map(([d,rs])=>{const dt=new Date(d+"T12:00:00");return `<div class="day"><h4>${d===TODAY?"Today":esc(dt.toLocaleDateString("en-GB",{weekday:"long"}))}<span>${esc(fmt(d))}</span></h4>${rs.map(r=>`<button data-i="${r.i}" data-from="week"><i class="sw" style="background:${COL[r.type]}"></i>${esc(town(r))}, ${esc(r.st)}</button>`).join("")}</div>`}).join("")||`<p style="color:var(--n2);margin:0">Nothing dated in the next seven days.</p>`;
+}
+function controls(){
+ $("mode").innerHTML=[["actions","Actions"],["counties","Counties"]].map(([k,l])=>`<button data-mode="${k}" aria-pressed="${mode===k}">${l}</button>`).join("");
+ $("win").innerHTML=[["new","Latest"],["7","7d"],["30","30d"],["all","All"]].map(([k,l])=>`<button data-w="${k}" aria-pressed="${win===k}">${l}</button>`).join("");
+ $("keys").innerHTML=mode==="actions"?TYPES.map(([t,c,s])=>`<button data-t="${esc(t)}" aria-pressed="${!off.has(t)}" title="${esc(t)}"><i class="sw" style="background:${c}"></i>${esc(s)}</button>`).join(""):CS.map(c=>`<span><i class="sq" style="background:${c[2]}"></i>${esc(c[1])}</span>`).join("");
+}
+
+/* sheet */
+function openSheet(){$("sheet").classList.add("open");$("sheet").setAttribute("aria-hidden","false");$("scrim").classList.add("open")}
+function closeSheet(){$("sheet").classList.remove("open");$("sheet").setAttribute("aria-hidden","true");$("scrim").classList.remove("open");sel=null;stack=[];document.querySelectorAll(".pt.sel").forEach(e=>e.classList.remove("sel"))}
+function nav(n,back){$("prev").hidden=$("next").hidden=n<2;$("back").hidden=!back}
+const itemB=(r,from)=>`<button data-i="${r.i}" data-from="${from}"><i class="sw" style="background:${COL[r.type]}"></i><div><b>${from==="county"?esc(r.proj.length>90?r.proj.slice(0,90)+"…":r.proj):esc(town(r))+", "+esc(r.st)}</b><span>${from==="county"&&r.co&&town(r)!==coName(CO[r.co])?esc(town(r))+" · ":""}${esc(SHORT[r.type])} · ${esc(r.status)}${r.mw?` · ${r.mw.toLocaleString("en-GB")} MW`:""}${isISO(r.next)?` · next ${esc(fmt(r.next))}`:""}</span></div><em>${esc(fmt(r.date))}</em></button>`;
+function showList(){stack=[];LIST=ALL.slice();$("pos").textContent=`${LIST.length} shown`;nav(0,false);
+ $("body").innerHTML=`<h2>${esc($("h1").textContent)}</h2><div class="list">${LIST.map(r=>itemB(r,"list")).join("")}</div>`;$("body").scrollTop=0;openSheet()}
+function showCounty(id){
+ const c=CO[id];if(!c)return;stack=[id];
+ const rs=ROWS.filter(r=>r.co===id).sort((a,b)=>b.date.localeCompare(a.date));LIST=rs;
+ const s=CST[id],up=rs.filter(r=>isISO(r.next)&&r.next>=TODAY).sort((a,b)=>a.next.localeCompare(b.next))[0],places=new Set(rs.map(town)).size;
+ $("pos").textContent="";nav(0,false);
+ $("body").innerHTML=`<h2>${esc(coName(c))}, ${esc(c.a)}</h2><div class="cohead"><i style="background:${s?CS[CSI[s]][2]:"var(--paper)"}"></i><b>${esc(s?CS[CSI[s]][1]:"No actions logged")}</b></div>
+ <div class="facts"><div><b>${rs.length}</b><span>actions</span></div><div><b>${places}</b><span>places</span></div><div><b>${up?esc(fmt(up.next)):"None"}</b><span>next date</span></div></div>
+ ${rs.length?`<div class="list">${rs.map(r=>itemB(r,"county")).join("")}</div>`:`<p class="out">The tracker hasn’t logged a data center action here yet.</p>`}
+ ${F.co===id?"":`<p style="margin-top:20px"><button class="btn" data-filterco="${c.id}">Show only ${esc(coName(c))}</button></p>`}`;
+ $("body").scrollTop=0;openSheet();
+}
+function show(i,list,from){
+ const r=ROWS.find(x=>x.i===i);if(!r)return;sel=i;
+ if(from!=="county"&&from!=="step")stack=[];
+ LIST=list||(ALL.some(x=>x.i===i)?ALL:[r]);
+ document.querySelectorAll(".pt.sel").forEach(e=>e.classList.remove("sel"));document.querySelector(`.pt[data-i="${i}"]`)?.classList.add("sel");
+ const p=LIST.findIndex(x=>x.i===i);$("pos").textContent=LIST.length>1?`${p+1} of ${LIST.length}`:"";nav(LIST.length,stack.length>0);
+ const facts=[[fmt(r.date),"Action"],[isISO(r.next)?fmt(r.next):"None","Next"],[r.mw?r.mw.toLocaleString("en-GB"):"n/a","MW"]];
+ const meta=[["Status",r.status],["Market",r.mk],["Developer",r.dev],["Body",r.body],["Utility",r.util]].filter(x=>x[1]);
+ const s=r.src[0],c=r.co&&CO[r.co];
+ $("body").innerHTML=`<h2>${esc(r.proj)}</h2><p class="where"><i class="sw" style="background:${COL[r.type]}"></i>${esc(SHORT[r.type])} · ${c&&town(r)!==coName(c)?esc(town(r))+", ":""}<span>${c?`<button data-county="${c.id}">${esc(coName(c))}</button>`:esc(town(r))}, ${esc(r.st)}</span></p><div class="facts">${facts.map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join("")}</div><p class="out">${esc(r.out)}</p>${meta.length?`<div class="meta">${meta.map(([a,b])=>`<div>${a} <b>${esc(b)}</b></div>`).join("")}</div>`:""}${s?`<a class="src" href="${esc(s.u)}" target="_blank" rel="noopener">Source: ${esc(s.t)} ${ARR}</a>`:""}`;
+ $("body").scrollTop=0;openSheet();
+}
+function step(d){if(LIST.length<2||sel==null)return;const p=LIST.findIndex(x=>x.i===sel);show(LIST[(p+d+LIST.length)%LIST.length].i,LIST,"step")}
+
+/* search */
+let SG=[],SGi=-1;
+function suggest(v){
+ const q=v.trim().toLowerCase();if(!q){$("sugg").hidden=true;$("q").setAttribute("aria-expanded","false");SG=[];return}
+ const st=Object.entries(STN).filter(([a,n])=>n.toLowerCase().startsWith(q)||a.toLowerCase()===q).map(([a,n])=>({k:"st",a,label:n,sub:`${ROWS.filter(r=>r.st===a).length} actions`}));
+ const co=GEO.counties.filter(c=>c.n.toLowerCase().startsWith(q)||(c.n+" county").toLowerCase().startsWith(q)).map(c=>({k:"co",id:c.id,label:`${coName(c)}, ${c.a}`,n:ROWS.filter(r=>r.co===c.id).length})).sort((a,b)=>b.n-a.n).slice(0,6).map(x=>({...x,sub:x.n?`${x.n} action${x.n>1?"s":""}`:"no actions yet"}));
+ const mk=MKT.filter(m=>m.toLowerCase().replace("-","").startsWith(q.replace("-",""))).map(m=>({k:"mk",a:m,label:m,sub:`${ROWS.filter(r=>r.mk===m).length} actions`}));
+ const hits=ROWS.filter(r=>q.split(/\s+/).every(w=>ALIAS[w]?ALIAS[w].test(r.text):r.text.includes(w))).length;
+ SG=[...mk,...st,...co,{k:"q",label:`Search “${v.trim()}”`,sub:`${hits} match${hits===1?"":"es"}`}];SGi=0;
+ let h="",g="";for(const [i,s] of SG.entries()){const grp=s.k==="mk"?"Markets":s.k==="st"?"States":s.k==="co"?"Counties":"Everything";if(grp!==g){h+=`<div class="grp">${grp}</div>`;g=grp}h+=`<button role="option" data-sg="${i}" aria-selected="${i===SGi}"><b>${esc(s.label)}</b><span>${esc(s.sub)}</span></button>`}
+ $("sugg").innerHTML=h;$("sugg").hidden=false;$("q").setAttribute("aria-expanded","true");
+}
+function pick(s){
+ $("sugg").hidden=true;$("q").setAttribute("aria-expanded","false");
+ if(s.k==="mk")F={st:null,co:null,q:"",mk:s.a};else if(s.k==="st")F={st:s.a,co:null,q:"",mk:null};else if(s.k==="co"){const c=CO[s.id];F={st:c.a,co:c.id,q:"",mk:null}}else F={...F,q:$("q").value.trim()};
+ $("q").value=s.k==="q"?F.q:"";$("qx").hidden=!$("q").value;$("q").blur();
+ win="all";shown=50;apply(true);
+}
+function apply(zoom){
+ render(false);setHash();
+ if(zoom){if(F.co)fit(CO[F.co].b,.5);else if(F.st){const s=GEO.states.find(x=>x.a===F.st);fit(s&&s.b,.9)}else if((F.q||F.mk)&&VIS.length){const xs=VIS.map(r=>r.xy[0]),ys=VIS.map(r=>r.xy[1]);fit([Math.min(...xs)-30,Math.min(...ys)-30,Math.max(...xs)+30,Math.max(...ys)+30],.9)}else fit(null)}
+ if(F.co&&zoom){if(innerWidth>760){const svg=$("map"),rw=Math.min(svg.clientWidth,svg.clientHeight*GEO.w/GEO.h);view.x-=Math.min(256,innerWidth/4)*GEO.w/rw;clamp();applyView()}showCounty(F.co)}
+}
+function setHash(){let h="";if(F.mk&&!F.st)h="m-"+slug(F.mk);else if(F.co){const c=CO[F.co];h=c.a.toLowerCase()+"-"+slug(c.n)}else if(F.st)h=F.st.toLowerCase();if(location.hash.slice(1)!==h){try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}catch{}}}
+function readHash(){const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();if(!h)return false;const[a,...rest]=h.split("-");if(a==="m"){const m=MKT.find(x=>slug(x)===rest.join("-"));if(!m)return false;F={st:null,co:null,q:"",mk:m};win="all";return true}const st=a.toUpperCase();if(!STN[st])return false;let co=null;if(rest.length){const sl=rest.join("-");co=GEO.counties.find(c=>c.a===st&&slug(c.n)===sl)?.id||null}F={st,co,q:"",mk:null};win="all";return true}
+
+/* events */
+document.addEventListener("click",e=>{
+ const t=e.target;
+ const sg=t.closest("[data-sg]");if(sg){pick(SG[+sg.dataset.sg]);return}
+ if(!t.closest("#search"))$("sugg").hidden=true;
+ const un=t.closest("[data-un]");if(un){const k=un.dataset.un;if(k==="all"){F={st:null,co:null,q:"",mk:null};$("q").value="";$("qx").hidden=true}else if(k==="st")F={st:null,co:null,q:F.q,mk:F.mk};else if(k==="co")F={...F,co:null};else if(k==="mk")F={...F,mk:null};else{F={...F,q:""};$("q").value="";$("qx").hidden=true}apply(true);return}
+ const m=t.closest("[data-mode]");if(m){mode=m.dataset.mode;render(false);return}
+ const w=t.closest("[data-w]");if(w){win=w.dataset.w;shown=50;render(win==="new");return}
+ const ty=t.closest("[data-t]");if(ty){const k=ty.dataset.t;off.has(k)?off.delete(k):off.add(k);render(false);return}
+ const so=t.closest("[data-sort]");if(so){const k=so.dataset.sort;sort=sort.k===k?{k,d:-sort.d}:{k,d:k==="date"||k==="mw"?-1:1};grid();return}
+ if(t.closest("#more")){shown+=50;grid();return}
+ const fc=t.closest("[data-filterco]");if(fc){const c=CO[fc.dataset.filterco];F={st:c.a,co:c.id,q:"",mk:null};win="all";apply(true);return}
+ const cb=t.closest("[data-county]");if(cb){showCounty(cb.dataset.county);return}
+ const j=t.closest("[data-jump]");if(j){e.preventDefault();scroll(j.dataset.jump);return}
+ if(moved)return;
+ const p=t.closest("[data-i]");if(p){const from=p.dataset.from;show(+p.dataset.i,from==="week"?week():from==="list"||from==="county"?LIST:from==="grid"?GRID:null,from);return}
+ const co=t.closest(".co");if(co){showCounty(co.dataset.co);return}
+});
+$("q").addEventListener("input",e=>{$("qx").hidden=!e.target.value;suggest(e.target.value)});
+$("q").addEventListener("focus",e=>{if(e.target.value)suggest(e.target.value)});
+$("q").addEventListener("keydown",e=>{const sh=!$("sugg").hidden;
+ if(e.key==="ArrowDown"&&sh){e.preventDefault();SGi=Math.min(SG.length-1,SGi+1)}else if(e.key==="ArrowUp"&&sh){e.preventDefault();SGi=Math.max(0,SGi-1)}else if(e.key==="Enter"){e.preventDefault();if(sh&&SG[SGi])pick(SG[SGi]);else if($("q").value.trim())pick({k:"q"});return}else if(e.key==="Escape"){$("sugg").hidden=true;return}else return;
+ document.querySelectorAll("#sugg [data-sg]").forEach(b=>b.setAttribute("aria-selected",+b.dataset.sg===SGi));document.querySelector(`#sugg [data-sg="${SGi}"]`)?.scrollIntoView({block:"nearest"})});
+$("qx").onclick=()=>{$("q").value="";$("qx").hidden=true;$("sugg").hidden=true;if(F.q){F={...F,q:""};apply(true)}$("q").focus()};
+$("kN").onclick=()=>{win="new";render(true);showList()};$("kW").onclick=()=>scroll("week");$("kA").onclick=()=>{win="all";render(false);scroll("grid")};
+$("close").onclick=closeSheet;$("scrim").onclick=closeSheet;$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);$("back").onclick=()=>{if(stack[0])showCounty(stack[0])};
+document.addEventListener("keydown",e=>{if(e.target.id==="q")return;if(e.key==="Escape")closeSheet();if($("sheet").classList.contains("open")){if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)}
+ if((e.key==="Enter"||e.key===" ")&&(e.target.classList?.contains("pt")||e.target.tagName==="TR")){e.preventDefault();const from=e.target.dataset.from;show(+e.target.dataset.i,from==="grid"?GRID:null,from)}
+ if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$("q").focus()}});
+$("zin").onclick=()=>zoomAt(1.6);$("zout").onclick=()=>zoomAt(1/1.6);$("zre").onclick=()=>fit(null);
+window.addEventListener("hashchange",()=>{if(readHash())apply(true);else if(!location.hash&&(F.st||F.co)){F={st:null,co:null,q:F.q,mk:F.mk};apply(true)}});
+
+/* pan, pinch, wheel */
+const stg=$("stage"),pts=new Map();let moved=false,last=null,pinch=null;
+stg.addEventListener("wheel",e=>{e.preventDefault();const p=toSvg(e);zoomAt(e.deltaY<0?1.2:1/1.2,p.x,p.y)},{passive:false});
+stg.addEventListener("pointerdown",e=>{pts.set(e.pointerId,e);moved=false;last=toSvg(e);if(pts.size===2){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),k:view.k}}});
+stg.addEventListener("pointermove",e=>{
+ const tip=$("tip"),tp=e.target.closest?.(".pt"),tc=e.target.closest?.(".co"),b=stg.getBoundingClientRect();
+ if(!pts.size&&(tp||tc)){let t;if(tp){const r=ROWS.find(x=>x.i===+tp.dataset.i);t=`${town(r)}, ${r.st} · ${SHORT[r.type]}`}else{const c=CO[tc.dataset.co],s=CST[c.id];t=`${coName(c)}, ${c.a}${s?" · "+CS[CSI[s]][1]:""}`}tip.textContent=t;tip.style.left=(e.clientX-b.left)+"px";tip.style.top=(e.clientY-b.top)+"px";tip.hidden=false}else tip.hidden=true;
+ if(!pts.has(e.pointerId))return;pts.set(e.pointerId,e);
+ if(pts.size===2&&pinch){const[a,c]=[...pts.values()];const d=Math.hypot(a.clientX-c.clientX,a.clientY-c.clientY);const m=toSvg({clientX:(a.clientX+c.clientX)/2,clientY:(a.clientY+c.clientY)/2});zoomAt(pinch.k*d/pinch.d/view.k,m.x,m.y);moved=true;return}
+ const p=toSvg(e);if(Math.abs(p.x-last.x)+Math.abs(p.y-last.y)>3&&view.k>1){if(!moved)stg.setPointerCapture(e.pointerId);moved=true;stg.classList.add("drag");view.x+=p.x-last.x;view.y+=p.y-last.y;clamp();applyView();last=toSvg(e)}
+});
+const upH=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;stg.classList.remove("drag");setTimeout(()=>moved=false,0)};
+stg.addEventListener("pointerup",upH);stg.addEventListener("pointercancel",upH);stg.addEventListener("pointerleave",()=>$("tip").hidden=true);
+
+/* csv */
+$("csv").onclick=async()=>{
+ const h=["Date","State","Locality","County","Action type","Status","Project","Outcome","Next date","MW","Developer","Body","Utility","Source"];
+ const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+ const csv=[h,...GRID.map(r=>[r.date,r.st,r.loc,r.co?coName(CO[r.co]):"",r.type,r.status,r.proj,r.out,r.next,r.mw??"",r.dev,r.body,r.util,r.src.map(s=>s.u).join(" ")])].map(a=>a.map(q).join(",")).join("\n");
+ const name=`data-center-local-${slug(scopeName())}-${TODAY}.csv`;
+ try{const dl=await window.claude?.use?.("downloads");if(dl){await dl.save({filename:name,data:csv});return}}catch{return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=name;document.body.appendChild(a);a.click();a.remove();
+};
+
+/* data */
+function setLive(on,t){$("live").classList.toggle("on",on);$("liveT").textContent=t}
+function load(a){ROWS=norm(a);coStatuses();render(true);if(sel!=null)show(sel)}
+
+
+/* big moves */
+const MOVES=[{"who": "SpaceX", "where": "Cochise County, AZ", "date": "2026-12-09", "title": "6 GW Colossus 3 clears county planning, 7-2", "body": "The $50B campus has grown to 1,351 acres. SpaceX accepted all 13 staff conditions; about 1,200 written comments ran against and 147 for. The Board of Supervisors still has to vote.", "status": "Approved", "find": ["AZ", "cochise"], "src": [["Bloomberg via StockAnalysis", "https://stockanalysis.com/news/spacex-arizona-data-center-zoning-approval/"], ["County record", "https://cochise.az.gov/1014/Data-Centers/"]]}, {"who": "Google", "where": "Botetourt County, VA", "date": "2026-12-15", "title": "Rewritten Google deal goes to a public vote on 28 Dec", "body": "A judge found the 2025 approval broke Virginia's open-records law. The board voted unanimously to appeal, and 4-1 to hold a hearing and vote on an amended agreement with water caps and more community spending.", "status": "In court", "find": ["VA", "botetourt"], "src": [["Virginia Business", "https://virginiabusiness.com/botetourt-special-meeting-amended-google-agreement-data-center/"]]}, {"who": "Amazon", "where": "St. Clair Township, Butler County, OH", "date": "2026-12-07", "title": "Township ban likely ends an 18-building AWS campus", "body": "Trustees voted 3-0 to prohibit data centers. About 358 acres of the roughly 600-acre campus sit in the township.", "status": "Banned", "find": ["OH", "st. clair township"], "src": [["Journal-News", "https://www.journal-news.com/local/st-clair-twp-trustees-vote-to-ban-data-centers/article_ae07a324-c220-5fa9-b842-0534f03dde79.html"]]}, {"who": "Amazon", "where": "Indiana County, PA", "date": "2026-12-09", "title": "36-building Homer City AWS campus wins preliminary approval", "body": "The county planning commission approved it with one member opposed. AWS agreed to 500 ft setbacks and noise limits of 54 dB by day and 49 dB at night, plus a low-frequency limit. A final application is still needed.", "status": "Approved", "find": ["PA", "homer city"], "src": [["WJAC", "https://wjactv.com/news/local/homer-city-aws-campus-plan-advances-wednesday-as-indiana-county-panel-votes-1-against"]]}, {"who": "TeraWulf", "where": "Boyd and Lawrence counties, KY", "date": "2026-12-10", "title": "Kentucky regulators suspend the 1 GW Muskie power deal", "body": "The PSC opened an investigation into Kentucky Power's electric service agreement for the campus and suspended it for five months. Hearing set for 27 Apr 2027.", "status": "Pending", "find": ["KY", "muskie"], "src": [["KY PSC case 2026-00323", "https://psc.ky.gov/Case/ViewCaseFilings/2026-00323"]]}, {"who": "CoreWeave", "where": "Indiantown, Martin County, FL", "date": "2026-12-10", "title": "192.5 MW campus planned on a Superfund site", "body": "Project Growler is one of three projects exempted from the village's 365-day pause, which passed 4-1. FPL would serve it under Florida's full-cost rule for loads of 50 MW and up. The site plan still needs a council hearing.", "status": "Pending", "find": null, "src": [["Blockspace", "https://blockspace.media/insight/coreweave-florida-superfund-ai-campus/"]]}],FOLLOW=["Amazon", "Google", "Microsoft", "Meta", "SpaceX", "OpenAI", "CoreWeave"];
+function moves(){
+ const stc=s=>CS[CSI[STATUS_TO[s]||"open"]][2];
+ $("cards").innerHTML=MOVES.map((m,k)=>{const r=m.find?ROWS.find(x=>x.st===m.find[0]&&(x.loc+" "+x.proj).toLowerCase().includes(m.find[1])):null;
+  return `<article class="card"><div class="who"><b>${esc(m.who)}</b><span>·</span><span>${esc(m.where)}</span><span>·</span><span>${esc(fmt(m.date))}</span></div><h4>${esc(m.title)}</h4><p>${esc(m.body)}</p><div class="who"><i class="sq" style="background:${stc(m.status)}"></i>${esc(m.status)}</div><div class="act">${r?`<button data-movemap="${r.i}">Show on map</button>`:""}${m.src.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ${ARR.replace(/20/g,"16")}</a>`).join("")}</div></article>`}).join("");
+ $("follow").innerHTML=`<span>Follow</span>`+FOLLOW.map(c=>`<button data-follow="${esc(c)}" aria-pressed="${F.q.toLowerCase()===c.toLowerCase()}">${esc(c)}</button>`).join("");
+}
+document.addEventListener("click",e=>{
+ const f=e.target.closest("[data-follow]");if(f){const c=f.dataset.follow,on=F.q.toLowerCase()===c.toLowerCase();F={st:null,co:null,q:on?"":c,mk:null};$("q").value=F.q;$("qx").hidden=!F.q;win="all";shown=50;apply(true);moves();if(!on)scroll("top");return}
+ const mm=e.target.closest("[data-movemap]");if(mm){const i=+mm.dataset.movemap,r=ROWS.find(x=>x.i===i);if(r){F={st:r.st,co:r.co||null,q:"",mk:null};$("q").value="";$("qx").hidden=true;win="all";apply(true);moves();scroll("top");setTimeout(()=>show(i,null,""),450)}return}
+});
+async function boot(){
+ const[g,d]=await Promise.all([fetch("geo.json").then(r=>r.json()),fetch("data.json").then(r=>r.json())]);
+ GEO=g;{const has=new Set(d.map(r=>String((r[1]&&r[1].value)||r[1]||"").toUpperCase()));for(const x of g.states)x.k=has.has(x.a)?2:1}for(const c of g.counties){CO[c.id]=c;const k=c.a+"|"+c.n.toLowerCase();CK[k]=c;if(/ city$/i.test(c.n)&&!CK[k.replace(/ city$/,"")])CK[k.replace(/ city$/,"")]=c}
+ base();ROWS=norm(d);coStatuses();const fromHash=readHash();render(!fromHash);if(fromHash)apply(true);
+ SNAP=fmt(latest());$("foot").textContent=`${ROWS.length} actions logged, last updated ${SNAP}.`;moves();
+ $("liveT").textContent=`Updated ${SNAP}`;
+}
+boot().catch(err=>{setLive(false,"Couldn't load");console.error(err)});
+if(window.claude){$("csv").hidden=true;Promise.resolve(window.claude.use?.("downloads")).then(d=>{if(d)$("csv").hidden=false}).catch(()=>{})}
+}
+</script>
+</body></html>

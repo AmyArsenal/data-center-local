@@ -1,0 +1,13 @@
+{
+  "name": "data-center-local",
+  "private": true,
+  "description": "Map of US local and state permitting actions on data centers",
+  "scripts": {
+    "build": "node scripts/build-geo.js 2 public/geo.json"
+  },
+  "dependencies": {
+    "d3-geo": "3.1.2",
+    "topojson-client": "3.1.0",
+    "us-atlas": "3.0.1"
+  }
+}
