@@ -42,6 +42,23 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 .sub-btn{height:44px;padding:0 14px;display:inline-flex;align-items:center;background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}.sub-btn:hover{background:var(--ink-hover)}
 .word,.right nav a{white-space:nowrap}@media(max-width:1500px){.word span{display:none}}@media(max-width:1180px){.right nav{display:none}}@media(max-width:520px){.live{display:none!important}}
 .live:disabled{cursor:default;border-color:transparent;padding:0}.live:disabled:hover{background:none}
+/* breaking-news ticker */
+.tk{flex:none;display:flex;height:44px;background:var(--ink);color:#f4f5f6;overflow:hidden}
+.tk-l{flex:none;display:flex;align-items:center;gap:9px;padding:0 30px 0 max(var(--g),env(safe-area-inset-left,0px));background:var(--paper);color:var(--ink);border-bottom:2px solid var(--ink);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.tk-l i{width:9px;height:9px;border-radius:50%;background:#e0245e;animation:tkp 1.4s ease-in-out infinite}
+@keyframes tkp{50%{opacity:.2}}
+.tk-v{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 56px),transparent)}
+.tk-t{display:flex;width:max-content;height:100%;animation:tk var(--tkd,90s) linear infinite}
+.tk:hover .tk-t,.tk:focus-within .tk-t{animation-play-state:paused}
+@keyframes tk{to{transform:translateX(-50%)}}
+.tk-t button{display:inline-flex;align-items:center;gap:9px;padding:0 0 0 24px;font-size:15px;white-space:nowrap}
+.tk-t button::after{content:"";width:6px;height:6px;background:var(--nl);margin-left:15px}
+.tk-t b{font-weight:600}
+.tk-t .sw{width:10px;height:10px;border-color:#f4f5f6}
+.tk-s{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--nl);padding:3px 6px 2px;line-height:1}
+.tk-t button:hover .tk-h{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.tk :focus-visible{outline-color:var(--paper);outline-offset:-2px}
+@media(max-width:760px){.tk-l{padding-right:24px;font-size:13px}.tk-t button{font-size:14px}}
 /* search */
 .search{position:relative}
 .search label{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none;display:flex}
@@ -209,7 +226,8 @@ td .t{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
  table.stack td{border:0;padding:0}table.stack td.pl{grid-column:1;font-weight:600}table.stack td.d{grid-column:2;grid-row:1;color:var(--ink-2)}
  table.stack td.ty{grid-column:1}table.stack td.s{grid-column:2}table.stack td.p{grid-column:1/-1;max-width:none}table.stack td.n,table.stack td.mw{display:none}
 }
-@media(prefers-reduced-motion:reduce){.pop,.mk::before{animation:none}.sheet,.scrim,.co{transition:none}}
+@media(prefers-reduced-motion:reduce){.pop,.mk::before{animation:none}.sheet,.scrim,.co{transition:none}
+ .tk-l i,.tk-t{animation:none}.tk-v{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.tk-t [aria-hidden=true]{display:none}}
 </style>
 
 <section class="hero" id="top">
@@ -226,6 +244,7 @@ td .t{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
       <button class="live" id="live" disabled><i></i><span id="liveT">Updated</span></button>
     </div>
   </div></header>
+  <div class="tk" id="tk" role="region" aria-label="Breaking news" hidden><div class="tk-l"><i aria-hidden="true"></i>Breaking news</div><div class="tk-v"><div class="tk-t" id="tkt"></div></div></div>
   <div class="head"><div class="in">
     <div><h1 id="h1"><span class="mk">New</span> data center actions</h1><div class="sub" id="sub"></div></div>
     <div class="kpis">
@@ -504,7 +523,7 @@ $("csv").onclick=async()=>{
 
 /* data */
 function setLive(on,t){$("live").classList.toggle("on",on);$("liveT").textContent=t}
-function load(a){ROWS=norm(a);coStatuses();render(true);if(sel!=null)show(sel)}
+function load(a){ROWS=norm(a);coStatuses();render(true);ticker();if(sel!=null)show(sel)}
 
 
 /* big moves */
@@ -519,11 +538,22 @@ document.addEventListener("click",e=>{
  const f=e.target.closest("[data-follow]");if(f){const c=f.dataset.follow,on=F.q.toLowerCase()===c.toLowerCase();F={st:null,co:null,q:on?"":c,mk:null};$("q").value=F.q;$("qx").hidden=!F.q;win="all";shown=50;apply(true);moves();if(!on)scroll("top");return}
  const mm=e.target.closest("[data-movemap]");if(mm){const i=+mm.dataset.movemap,r=ROWS.find(x=>x.i===i);if(r){F={st:r.st,co:r.co||null,q:"",mk:null};$("q").value="";$("qx").hidden=true;win="all";apply(true);moves();scroll("top");setTimeout(()=>show(i,null,""),450)}return}
 });
+/* breaking-news ticker: the latest run's actions, biggest first; two copies scroll right to left */
+function ticker(){
+ const la=latest(),rs=ROWS.filter(r=>r.added===la).sort((a,b)=>(b.mw||0)-(a.mw||0)||b.date.localeCompare(a.date));
+ if(!rs.length){$("tk").hidden=true;return}
+ const hl=r=>{let p=r.proj.replace(/\s*\([^)]*\)/g,"").trim();if(p.length>90)p=p.slice(0,90).replace(/[\s,;:]+\S*$/,"")+"…";return p};
+ const item=(r,dup)=>`<button data-i="${r.i}"${dup?` tabindex="-1" aria-hidden="true"`:""}><i class="sw" style="background:${COL[r.type]}"></i><b>${esc(town(r))}, ${esc(r.st)}</b><span class="tk-s">${esc(r.status)}</span><span class="tk-h">${esc(hl(r))}${r.mw&&!/\bMW\b/.test(hl(r))?` · ${esc(r.mw.toLocaleString("en-GB"))} MW`:""}</span></button>`;
+ $("tkt").innerHTML=rs.map(r=>item(r)).join("")+rs.map(r=>item(r,1)).join("");
+ $("tk").hidden=false;
+ const speed=()=>$("tkt").style.setProperty("--tkd",Math.max(20,$("tkt").scrollWidth/2/70).toFixed(1)+"s");
+ speed();document.fonts?.ready.then(speed);
+}
 async function boot(){
  const[g,d]=await Promise.all([fetch("geo.json").then(r=>r.json()),fetch("data.json").then(r=>r.json())]);
  GEO=g;{const has=new Set(d.map(r=>String((r[1]&&r[1].value)||r[1]||"").toUpperCase()));for(const x of g.states)x.k=has.has(x.a)?2:1}for(const c of g.counties){CO[c.id]=c;const k=c.a+"|"+c.n.toLowerCase();CK[k]=c;if(/ city$/i.test(c.n)&&!CK[k.replace(/ city$/,"")])CK[k.replace(/ city$/,"")]=c}
  base();ROWS=norm(d);coStatuses();const fromHash=readHash();render(!fromHash);if(fromHash)apply(true);
- SNAP=fmt(latest());$("foot").textContent=`${ROWS.length} actions logged, last updated ${SNAP}.`;moves();
+ SNAP=fmt(latest());$("foot").textContent=`${ROWS.length} actions logged, last updated ${SNAP}.`;moves();ticker();
  $("liveT").textContent=`Updated ${SNAP}`;
 }
 boot().catch(err=>{setLive(false,"Couldn't load");console.error(err)});
