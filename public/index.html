@@ -92,8 +92,11 @@ h1{margin:0;font-weight:600;font-size:clamp(2.1rem,1.2rem + 2.8vw,4rem);letter-s
 .kpis button:hover span{text-decoration-color:var(--ink);color:var(--ink)}
 
 /* map */
-.stage{position:relative;flex:1;touch-action:none;cursor:grab;overflow:hidden}
+.stage{position:relative;flex:1;touch-action:pan-y;overflow:hidden}
+.stage.zoomed{touch-action:none;cursor:grab}
 .stage.drag{cursor:grabbing}
+.zhint{position:absolute;z-index:3;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 14px;font-size:14px;font-weight:600;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s var(--ease)}
+.zhint.on{opacity:1}
 svg#map{position:absolute;inset:4px 0 84px;width:100%;height:calc(100% - 88px);display:block}
 .st{stroke-width:.9;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .k2{fill:var(--paper-2);stroke:#7c8087}.k1{fill:#f8f9fa;stroke:#b4b7bc}.k0{fill:var(--paper);stroke:#dcdee1}
@@ -253,7 +256,7 @@ td .t{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
       <button id="kA"><b id="kAll">0</b><span>actions</span></button>
     </div>
   </div></div>
-  <div class="stage" id="stage"><svg id="map" role="img" aria-label="Map of US counties with data center permitting actions"></svg><div class="tip" id="tip" hidden></div></div>
+  <div class="stage" id="stage"><svg id="map" role="img" aria-label="Map of US counties with data center permitting actions"></svg><div class="tip" id="tip" hidden></div><div class="zhint" id="zhint" aria-hidden="true"></div></div>
   <div class="bl">
     <div class="ctl">
       <div class="seg" id="mode" role="group" aria-label="Map by"></div>
@@ -344,7 +347,7 @@ function base(){
  $("map").setAttribute("viewBox",`0 0 ${GEO.w} ${GEO.h}`);
  $("map").innerHTML=`<g id="world"><g transform="scale(${1/GEO.s})"><g>${GEO.states.map(x=>`<path class="st k${x.k}" d="${x.d}"/>`).join("")}</g><g id="cos">${GEO.counties.map(c=>`<path class="co" data-co="${c.id}" d="${c.d}"/>`).join("")}</g><g>${GEO.states.filter(x=>x.k).map(x=>`<path class="stl" d="${x.d}"/>`).join("")}</g></g><g id="labs">${GEO.states.filter(x=>x.a!=="DC").map(x=>`<text class="lab k${x.k}" data-w="${x.b[2]-x.b[0]}" x="${x.c[0]}" y="${x.c[1]}">${x.a}</text>`).join("")}</g><g id="pts"></g><g id="tags"></g></g>`;
 }
-function applyView(){const{x,y,k}=view;$("world").setAttribute("transform",`translate(${x} ${y}) scale(${k})`);
+function applyView(){const{x,y,k}=view;$("world").setAttribute("transform",`translate(${x} ${y}) scale(${k})`);$("stage").classList.toggle("zoomed",k>1.001);
  for(const t of document.querySelectorAll("#labs text")){t.style.fontSize=(13/k)+"px";t.style.strokeWidth=(3/k)+"px";t.style.display=(+t.dataset.w*k)>(k>1?34:52)?"":"none"}
  for(const c of document.querySelectorAll("#pts [data-r]"))c.setAttribute("r",(+c.dataset.r/Math.sqrt(k)).toFixed(2));
  tags(false)}
@@ -499,7 +502,14 @@ window.addEventListener("hashchange",()=>{if(readHash())apply(true);else if(!loc
 
 /* pan, pinch, wheel */
 const stg=$("stage"),pts=new Map();let moved=false,last=null,pinch=null;
-stg.addEventListener("wheel",e=>{e.preventDefault();const p=toSvg(e);zoomAt(e.deltaY<0?1.2:1/1.2,p.x,p.y)},{passive:false});
+/* a plain wheel scrolls the page; ⌘/Ctrl + wheel or a trackpad pinch (sent as ctrl + wheel) zooms the map */
+const MAC=/Mac|iP(hone|ad|od)/.test(navigator.platform||navigator.userAgent);let hintT;
+stg.addEventListener("wheel",e=>{
+ if(!e.ctrlKey&&!e.metaKey){const h=$("zhint");h.textContent=`Hold ${MAC?"⌘":"Ctrl"} and scroll to zoom the map`;h.classList.add("on");clearTimeout(hintT);hintT=setTimeout(()=>h.classList.remove("on"),1500);return}
+ e.preventDefault();const p=toSvg(e),dy=Math.max(-150,Math.min(150,e.deltaY*(e.deltaMode===1?33:1)));zoomAt(Math.exp(-dy*.0025),p.x,p.y)},{passive:false});
+/* Safari trackpad pinch */
+let g0=1;stg.addEventListener("gesturestart",e=>{e.preventDefault();g0=view.k});
+stg.addEventListener("gesturechange",e=>{e.preventDefault();const p=toSvg(e);zoomAt(g0*e.scale/view.k,p.x,p.y)});
 stg.addEventListener("pointerdown",e=>{pts.set(e.pointerId,e);moved=false;last=toSvg(e);if(pts.size===2){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),k:view.k}}});
 stg.addEventListener("pointermove",e=>{
  const tip=$("tip"),tp=e.target.closest?.(".pt"),tc=e.target.closest?.(".co"),b=stg.getBoundingClientRect();
