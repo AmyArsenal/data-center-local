@@ -59,6 +59,27 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{
 .tk-t button:hover .tk-h{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .tk :focus-visible{outline-color:var(--paper);outline-offset:-2px}
 @media(max-width:760px){.tk-l{padding-right:24px;font-size:13px}.tk-t button{font-size:14px}}
+
+/* X-link gate: on every visit, the map stays behind this until the visitor pastes the link to our X post */
+html:has(.gate[open]){overflow:hidden}
+.gate{width:min(30rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;margin:auto;padding:0;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
+.gate::backdrop{background:rgba(11,11,12,.3);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.gate form,.gate .g-done{padding:28px 24px 22px;display:grid;gap:18px}
+.gate h2{margin:0;font-size:clamp(30px,7vw,38px);line-height:1.05;font-weight:600;letter-spacing:-.01em}
+.gate p{margin:0}
+.gate .mk::before{animation:none}
+.g-k{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.g-steps{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:g}
+.g-steps li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;counter-increment:g}
+.g-steps li::before{content:counter(g);width:30px;height:30px;display:grid;place-items:center;border:2px solid var(--ink);font-weight:600;font-size:14px}
+.g-steps .btn{justify-self:start}
+.g-in{display:flex;gap:8px}
+.g-in input{flex:1;height:44px;border:2px solid var(--ink);border-radius:0;padding:0 12px;background:var(--paper);font-size:16px}
+.g-in input:focus-visible{outline-offset:0}
+.btn.g-go{background:var(--ink);color:var(--paper)}.btn.g-go:hover{background:var(--ink-hover)}
+.g-err{color:#b3123e;font-size:15px;min-height:1.45em;margin-top:-8px!important}
+.g-note{font-size:14px;color:var(--ink-2)}
+@media(max-width:420px){.g-in{flex-direction:column}.g-in input{flex:none}.g-in .btn{justify-content:center}}
 /* search */
 .search{position:relative}
 .search label{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none;display:flex}
@@ -243,7 +264,7 @@ td .t{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
       <div class="sugg" id="sugg" role="listbox" hidden></div>
     </div>
     <div class="right">
-      <nav><a href="#" data-jump="moves">Big moves</a><a href="#" data-jump="week">This week</a></nav><a class="sub-btn" href="https://uspowermarkets.substack.com" target="_blank" rel="noopener">Subscribe</a>
+      <nav><a href="#" data-jump="moves">Big moves</a><a href="#" data-jump="week">This week</a></nav><a class="sub-btn" href="https://uspowermarkets.substack.com" target="_blank" rel="noopener" data-gate>Subscribe</a>
       <button class="live" id="live" disabled><i></i><span id="liveT">Updated</span></button>
     </div>
   </div></header>
@@ -278,7 +299,7 @@ td .t{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
     <div class="follow" id="follow" role="group" aria-label="Follow a company"><span>Follow</span></div></div>
   <div class="cards" id="cards"></div>
   <p class="take"><b>The pattern:</b> hyperscalers keep winning at county planning boards. The fights are moving to air permits for on-site gas and to state utility regulators, which are slower and costlier to lose.</p>
-  <div class="cta"><p><b>Get the weekly read.</b> Grid &amp; Gigawatts tracks the AI build-out from the power side: interconnection, large-load rules and the local fights on this map.</p><a class="btn" href="https://uspowermarkets.substack.com" target="_blank" rel="noopener">Subscribe free</a></div>
+  <div class="cta"><p><b>Get the weekly read.</b> Grid &amp; Gigawatts tracks the AI build-out from the power side: interconnection, large-load rules and the local fights on this map.</p><a class="btn" href="https://uspowermarkets.substack.com" target="_blank" rel="noopener" data-gate>Subscribe free</a></div>
 </div></section>
 
 <section class="gridsec" id="grid"><div class="in">
@@ -289,6 +310,59 @@ td .t{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 
 <section class="week" id="week"><div class="in"><h3 id="wk">This week</h3><div class="days" id="days"></div></div></section>
 <footer class="foot" id="about"><div class="in"><p><b>About this map.</b> Every local and state permitting action on data centers across the United States that the tracker has logged: rezonings, conditional uses, site plans, ordinances and moratoria, lawsuits, and air permits for backup and on-site generation. County shading shows the strongest status among that county’s actions, so one township’s ban colours its whole county; open the county to see which municipality acted. Dots sit at county centres and fan out when several share one; actions with no county (a statewide rule, a state permit) sit at the state centre. Coverage is deepest in PJM, where tracking began, and is widening across every market. Compiled from public records and local news; check the linked source before relying on any entry.</p><p>Made by <a href="https://uspowermarkets.substack.com" target="_blank" rel="noopener">Grid &amp; Gigawatts</a>.</p><p id="foot"></p></div></footer>
+
+<dialog class="gate" id="gate" aria-labelledby="gT">
+  <form id="gF" novalidate>
+    <p class="g-k">Free access</p>
+    <h2 id="gT">Unlock the <span class="mk">map</span></h2>
+    <p>Data Center Local is free. To get in, copy the link to our post on X and paste it here.</p>
+    <ol class="g-steps">
+      <li><button class="btn" type="button" data-xpost>Open our post on X <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></button></li>
+      <li><span>Tap <b>Share</b>, then <b>Copy link</b></span></li>
+      <li><span>Paste the link below</span></li>
+    </ol>
+    <div class="g-in"><input id="gU" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://x.com/…/status/…" aria-label="Link to our X post" aria-describedby="gE"><button class="btn g-go" type="submit">Unlock</button></div>
+    <p class="g-err" id="gE" role="alert"></p>
+  </form>
+  <div class="g-done" id="gDone" hidden>
+    <p class="g-k">You're in</p>
+    <h2>Thanks for sharing the <span class="mk">map</span></h2>
+    <p>Repost it on X to bring others here.</p>
+    <div class="g-in"><button class="btn" type="button" data-xpost>Open our post on X</button><button class="btn g-go" type="button" id="gBack">Back to the map</button></div>
+  </div>
+</dialog>
+
+<script>
+/* X-link gate. Put the full link of the X post here (e.g. https://x.com/handle/status/1234567890) to turn it on.
+   Empty = off: Subscribe links go to Substack as before. A static site can't check the visitor really opened
+   the post, so the gate only checks that the pasted link points at this post. */
+{
+const X_POST="";
+const POST_ID=(X_POST.match(/\/status(?:es)?\/(\d+)/)||[])[1];
+if(POST_ID){
+ const g=document.getElementById("gate"),f=document.getElementById("gF"),u=document.getElementById("gU"),er=document.getElementById("gE"),done=document.getElementById("gDone");
+ let open=false;
+ const xid=s=>(String(s).match(/(?:^|[\s(<"']|\/\/)(?:(?:www|mobile)\.)?(?:x|twitter)\.com\/(?:i\/web|\w{1,15})\/status(?:es)?\/(\d+)/i)||[])[1];
+ const show=()=>{f.hidden=open;done.hidden=!open;if(!g.open)g.showModal()};
+ const unlock=()=>{open=true;er.textContent="";g.close()};
+ const check=quiet=>{const v=u.value.trim(),id=xid(v);
+  if(id===POST_ID)return unlock();
+  if(quiet)return;
+  er.textContent=!v?"Paste the link to our post first.":id?"That's a different post. Open ours with the button above and copy its link.":"That isn't a link to an X post. On our post, tap Share, then Copy link."};
+ f.addEventListener("submit",e=>{e.preventDefault();check(false)});
+ u.addEventListener("input",()=>{er.textContent="";check(true)});
+ g.addEventListener("cancel",e=>{if(!open)e.preventDefault()});
+ g.addEventListener("close",()=>{if(!open)show()});
+ g.addEventListener("click",e=>{if(open&&e.target===g)g.close()});
+ document.getElementById("gBack").addEventListener("click",()=>g.close());
+ document.addEventListener("click",e=>{
+  if(e.target.closest("[data-xpost]"))window.open(X_POST,"_blank","noopener");
+  else if(e.target.closest("[data-gate]")){e.preventDefault();show()}
+ });
+ show();
+}
+}
+</script>
 
 <script>
 {
